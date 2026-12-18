@@ -30,12 +30,12 @@ class CasesPage extends Page {
         return $('button*=Status:')
     }
 
-    get caseNameButtons() {
-        return $$('[role="row"] > [role="gridcell"]:nth-child(2) button')
+    get rows() {
+        return $$('[role="row"]')
     }
 
-    get statusCells() {
-        return $$('[role="row"] > [role="gridcell"]:nth-child(3)')
+    get firstCaseNameButton() {
+        return $('[role="gridcell"] button')
     }
 
     get createCaseButton() {
@@ -55,19 +55,32 @@ class CasesPage extends Page {
     }
 
     async waitForCases() {
-        const firstCase = this.caseNameButtons[0]
-        await firstCase.waitForDisplayed()
+        await this.firstCaseNameButton.waitForDisplayed()
+    }
+
+    async getCellText(cellNumber) {
+        const texts = []
+        const rows = await this.rows
+        for (const row of rows) {
+            const cells = await row.$$('[role="gridcell"]')
+            if (cells.length > cellNumber) {
+                const cell = cells[cellNumber]
+                const text = await cell.getText()
+                const cleanText = text.trim()
+                texts.push(cleanText)
+            }
+        }
+        return texts
     }
 
     async getCaseCount() {
-        const buttons = await this.caseNameButtons
-        return buttons.length
+        const caseNames = await this.getCellText(0)
+        return caseNames.length
     }
 
     async getFirstCaseName() {
-        const buttons = await this.caseNameButtons
-        for (const button of buttons) {
-            const name = await button.getText()
+        const caseNames = await this.getCellText(0)
+        for (const name of caseNames) {
             if (name.length >= 3) {
                 return name
             }
@@ -118,13 +131,8 @@ class CasesPage extends Page {
     }
 
     async getStatuses() {
-        const statuses = []
-        const cells = await this.statusCells
-        for (const cell of cells) {
-            const text = await cell.getText()
-            const status = text.trim()
-            statuses.push(status)
-        }
+        const statusColumn = 4
+        const statuses = await this.getCellText(statusColumn)
         return statuses
     }
 }
