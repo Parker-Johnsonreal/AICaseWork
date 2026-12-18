@@ -26,12 +26,12 @@ describe('Case Notes', () => {
         await CaseInfoPage.deleteCase(caseBUrl)
     })
 
-    it('NT-01 Empty note cannot be added', async () => {
+    it('MTQA-6712 Empty note cannot be added', async () => {
         await expect(NotesPage.noteInput).toHaveValue('')
         await expect(NotesPage.addNoteButton).toBeDisabled()
     })
 
-    it('NT-02 Add a note and it persists', async () => {
+    it('MTQA-6713 Add a note and it persists', async () => {
         const noteText = NotesPage.makeUniqueName('Note')
 
         await NotesPage.addNote(noteText)
@@ -43,7 +43,7 @@ describe('Case Notes', () => {
         await expect(NotesPage.noteOnPage(noteText)).toBeDisplayed()
     })
 
-    it('NT-03 Notes stay on their case', async () => {
+    it('MTQA-6714 Notes stay on their case', async () => {
         const noteText = NotesPage.makeUniqueName('Case A only note')
 
         await NotesPage.addNote(noteText)
@@ -52,5 +52,28 @@ describe('Case Notes', () => {
         await NotesPage.openNotesTab()
         await expect(NotesPage.addNoteButton).toBeDisplayed()
         await expect(NotesPage.noteOnPage(noteText)).not.toBeDisplayed()
+    })
+
+    it('MTQA-6785 Note is limited to 2,000 characters', async () => {
+        const tooLongText = NotesPage.makeLongText(2010)
+        const allowedText = NotesPage.makeLongText(2000)
+
+        await expect(NotesPage.noteInput).toHaveValue('')
+        await NotesPage.noteInput.setValue(tooLongText)
+        await expect(NotesPage.noteInput).toHaveValue(allowedText)
+
+        await NotesPage.noteInput.clearValue()
+    })
+
+    it('MTQA-6786 Note field clears after adding a note', async () => {
+        const noteText = NotesPage.makeUniqueName('Clear check note')
+
+        await NotesPage.noteInput.setValue(noteText)
+        await expect(NotesPage.addNoteButton).toBeEnabled()
+
+        await NotesPage.addNote(noteText)
+        await expect(NotesPage.noteOnPage(noteText)).toBeDisplayed()
+        await expect(NotesPage.noteInput).toHaveValue('')
+        await expect(NotesPage.addNoteButton).toBeDisabled()
     })
 })
