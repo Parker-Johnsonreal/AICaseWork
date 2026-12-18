@@ -6,14 +6,16 @@ Guidance for Claude when working in this project.
 
 WebdriverIO (v10, Mocha, plain JavaScript) end-to-end tests for the Cases area of theCaseWork (https://app.thecasework.com). It is a class project at Mountainland Technical College (MTECH) and a portfolio piece, so the code has to be clean and easy to explain.
 
-The test plan is the "theCaseWork – Cases Test Plan" doc. It covers 4 components with 3 test cases each:
+The test plan is the "theCaseWork – Cases Test Plan" doc. It covers 4 components with 5 test cases each. Every test case is a Jira issue in the MTECH QA project, and each `it()` name starts with its Jira key:
 
-| Component | Spec file | Page object | Test cases |
+| Component | Spec file | Page object | Jira test cases |
 |---|---|---|---|
-| Case Search and Filters | `test/specs/caseSearch.e2e.js` | `cases.page.js` | SF-01 to SF-03 |
-| Create and Edit a Case | `test/specs/createEditCase.e2e.js` | `caseInfo.page.js` | CE-01 to CE-03 |
-| Case Tasks | `test/specs/caseTasks.e2e.js` | `tasks.page.js` | TK-01 to TK-03 |
-| Case Notes | `test/specs/caseNotes.e2e.js` | `notes.page.js` | NT-01 to NT-03 |
+| Case Search and Filters | `test/specs/caseSearch.e2e.js` | `cases.page.js` | MTQA-6703, 6704, 6705, 6779, 6780 |
+| Create and Edit a Case | `test/specs/createEditCase.e2e.js` | `caseInfo.page.js` | MTQA-6706, 6707, 6708, 6781, 6782 |
+| Case Tasks | `test/specs/caseTasks.e2e.js` | `tasks.page.js` | MTQA-6709, 6710, 6711, 6783, 6784 |
+| Case Notes | `test/specs/caseNotes.e2e.js` | `notes.page.js` | MTQA-6712, 6713, 6714, 6785, 6786 |
+
+When a test case is added, add it to Jira, the test plan and the spec file, all with the same title.
 
 `login.page.js` logs in, and `page.js` is the base class every page object extends.
 
