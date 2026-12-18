@@ -1,4 +1,5 @@
 import Page from './page.js'
+import CasesPage from './cases.page.js'
 
 class CaseInfoPage extends Page {
 
@@ -94,6 +95,12 @@ class CaseInfoPage extends Page {
             return stillOnNewForm === false
         }, { timeoutMsg: 'The page did not leave the New Case form after clicking Create' })
 
+        await CasesPage.open()
+        await CasesPage.waitForCases()
+        await CasesPage.search(caseName)
+        const newCaseButton = CasesPage.caseButton(caseName)
+        await newCaseButton.waitForDisplayed()
+        await newCaseButton.click()
         await this.updateButton.waitForDisplayed()
         const caseUrl = await browser.getUrl()
         return caseUrl
