@@ -22,7 +22,7 @@ describe('Case Tasks', () => {
         await CaseInfoPage.deleteCase(caseUrl)
     })
 
-    it('TK-01 Description is required', async () => {
+    it('MTQA-6709 Description is required', async () => {
         const taskTitle = TasksPage.makeUniqueName('Task no description')
 
         await TasksPage.openAddTaskForm()
@@ -32,7 +32,7 @@ describe('Case Tasks', () => {
         await TasksPage.closeAddTaskForm()
     })
 
-    it('TK-02 Add a task', async () => {
+    it('MTQA-6710 Add a task', async () => {
         const taskTitle = TasksPage.makeUniqueName('Task')
         const description = 'Task added by an automated test'
 
@@ -42,7 +42,7 @@ describe('Case Tasks', () => {
         await expect(TasksPage.taskOnPage(taskTitle)).toBeDisplayed()
     })
 
-    it('TK-03 Task shows on the Dashboard', async () => {
+    it('MTQA-6711 Task shows on the Dashboard', async () => {
         const taskTitle = TasksPage.makeUniqueName('Dashboard task')
         const description = 'Task for the Dashboard check'
 
@@ -51,5 +51,31 @@ describe('Case Tasks', () => {
 
         await TasksPage.showAllMyTasksOnDashboard()
         await expect(TasksPage.taskOnPage(taskTitle)).toBeDisplayed()
+    })
+
+    it('MTQA-6783 Close does not save a task', async () => {
+        const taskTitle = TasksPage.makeUniqueName('Closed without saving')
+        const description = 'This task should not be saved'
+
+        await TasksPage.openAddTaskForm()
+        await TasksPage.taskTitleInput.setValue(taskTitle)
+        await TasksPage.descriptionInput.setValue(description)
+        await expect(TasksPage.taskTitleInput).toHaveValue(taskTitle)
+        await expect(TasksPage.descriptionInput).toHaveValue(description)
+
+        await TasksPage.closeAddTaskForm()
+        await expect(TasksPage.addTaskButton).toBeDisplayed()
+        await expect(TasksPage.taskOnPage(taskTitle)).not.toBeDisplayed()
+    })
+
+    it('MTQA-6784 Task description is limited to 500 characters', async () => {
+        const tooLongText = TasksPage.makeLongText(510)
+        const allowedText = TasksPage.makeLongText(500)
+
+        await TasksPage.openAddTaskForm()
+        await TasksPage.descriptionInput.setValue(tooLongText)
+        await expect(TasksPage.descriptionInput).toHaveValue(allowedText)
+
+        await TasksPage.closeAddTaskForm()
     })
 })
