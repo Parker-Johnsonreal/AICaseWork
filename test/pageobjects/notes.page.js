@@ -1,0 +1,35 @@
+import Page from './page.js'
+
+class NotesPage extends Page {
+
+    get notesTab() {
+        return $('//button[@role="tab"][normalize-space()="Notes"]')
+    }
+
+    get noteInput() {
+        return $('[placeholder="Note text"]')
+    }
+
+    get addNoteButton() {
+        return $('button=Add Note')
+    }
+
+    noteOnPage(noteText) {
+        return $('*=' + noteText)
+    }
+
+    async openNotesTab() {
+        await this.notesTab.click()
+        await this.noteInput.waitForDisplayed()
+    }
+
+    async addNote(noteText) {
+        await this.noteInput.setValue(noteText)
+        await this.addNoteButton.waitForEnabled()
+        await this.addNoteButton.click()
+        const newNote = this.noteOnPage(noteText)
+        await newNote.waitForDisplayed()
+    }
+}
+
+export default new NotesPage()
