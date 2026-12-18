@@ -112,6 +112,11 @@ class CasesPage extends Page {
         await this.statusFilterTag.waitForDisplayed({ reverse: true })
     }
 
+    async removeStatusFilterWithTag() {
+        await this.statusFilterTag.click()
+        await this.statusFilterTag.waitForDisplayed({ reverse: true })
+    }
+
     async getStatuses() {
         const statuses = []
         const cells = await this.statusCells

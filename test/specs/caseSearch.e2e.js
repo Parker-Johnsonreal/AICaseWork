@@ -13,7 +13,7 @@ describe('Case Search and Filters', () => {
         await CasesPage.waitForCases()
     })
 
-    it('SF-01 Search for a case and clear it', async () => {
+    it('MTQA-6703 Search for a case and clear it', async () => {
         const startCount = await CasesPage.getCaseCount()
         const caseName = await CasesPage.getFirstCaseName()
 
@@ -26,14 +26,14 @@ describe('Case Search and Filters', () => {
         await CasesPage.waitForCaseCount(startCount)
     })
 
-    it('SF-02 Search with no matches', async () => {
+    it('MTQA-6704 Search with no matches', async () => {
         const noMatchText = 'NoMatch' + Date.now()
 
         await CasesPage.search(noMatchText)
         await CasesPage.waitForCaseCount(0)
     })
 
-    it('SF-03 Filter by status and clear it', async () => {
+    it('MTQA-6705 Filter by status and clear it', async () => {
         const status = 'Closed'
         const startCount = await CasesPage.getCaseCount()
 
@@ -47,6 +47,34 @@ describe('Case Search and Filters', () => {
         }
 
         await CasesPage.clearFilters()
+        await CasesPage.waitForCaseCount(startCount)
+    })
+
+    it('MTQA-6779 Filter by Active status', async () => {
+        const status = 'Active'
+        const startCount = await CasesPage.getCaseCount()
+
+        await CasesPage.filterByStatus(status)
+        await expect(CasesPage.statusFilterTag).toHaveText(expect.stringContaining(status))
+        await CasesPage.waitForFewerCases(startCount)
+
+        const statuses = await CasesPage.getStatuses()
+        for (const shownStatus of statuses) {
+            expect(shownStatus).toBe(status)
+        }
+
+        await CasesPage.clearFilters()
+    })
+
+    it('MTQA-6780 Remove a status filter with its tag', async () => {
+        const status = 'Closed'
+        const startCount = await CasesPage.getCaseCount()
+
+        await CasesPage.filterByStatus(status)
+        await expect(CasesPage.statusFilterTag).toHaveText(expect.stringContaining(status))
+        await CasesPage.waitForFewerCases(startCount)
+
+        await CasesPage.removeStatusFilterWithTag()
         await CasesPage.waitForCaseCount(startCount)
     })
 })
