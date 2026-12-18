@@ -23,7 +23,7 @@ class CasesPage extends Page {
     }
 
     get closeFiltersButton() {
-        return $('//button[normalize-space()="Clear Filters"]/following::button[normalize-space()="Close"]')
+        return $('(//button[normalize-space()="Clear Filters"]/following::button[normalize-space()="Close"])[1]')
     }
 
     get statusFilterTag() {
@@ -35,7 +35,8 @@ class CasesPage extends Page {
     }
 
     get firstCaseNameButton() {
-        return $('[role="gridcell"] button')
+        const caseButtons = $$('[role="gridcell"] button')
+        return caseButtons[0]
     }
 
     get createCaseButton() {
@@ -43,7 +44,7 @@ class CasesPage extends Page {
     }
 
     statusOptionButton(status) {
-        return $('//button[normalize-space()="Clear Filters"]/following::*[normalize-space(text())="' + status + '"]/following::button[1]')
+        return $('(//button[normalize-space()="Clear Filters"]/following::*[normalize-space(text())="' + status + '"]/following::button[1])[1]')
     }
 
     caseButton(caseName) {

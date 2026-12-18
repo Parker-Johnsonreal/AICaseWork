@@ -15,7 +15,7 @@ class NotesPage extends Page {
     }
 
     noteOnPage(noteText) {
-        return $('*=' + noteText)
+        return $('(//*[contains(text(), "' + noteText + '")])[1]')
     }
 
     async openNotesTab() {

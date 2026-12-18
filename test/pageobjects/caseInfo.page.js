@@ -43,7 +43,7 @@ class CaseInfoPage extends Page {
     }
 
     get confirmDeleteButton() {
-        return $('//*[@role="dialog" or @role="alertdialog"]//button[contains(normalize-space(), "Delete")]')
+        return $('(//*[@role="dialog" or @role="alertdialog"]//button[contains(normalize-space(), "Delete")])[1]')
     }
 
     get caseInfoTab() {

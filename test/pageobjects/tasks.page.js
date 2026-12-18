@@ -3,7 +3,7 @@ import Page from './page.js'
 class TasksPage extends Page {
 
     get tasksTab() {
-        return $('//button[@role="tab"][normalize-space()="Tasks"]')
+        return $('(//button[@role="tab"][normalize-space()="Tasks"])[1]')
     }
 
     get addTaskButton() {
@@ -19,7 +19,7 @@ class TasksPage extends Page {
     }
 
     get descriptionInput() {
-        return $('//*[@role="dialog"]//textarea')
+        return $('(//*[@role="dialog"]//textarea)[1]')
     }
 
     get saveButton() {
@@ -39,7 +39,7 @@ class TasksPage extends Page {
     }
 
     taskOnPage(taskTitle) {
-        return $('*=' + taskTitle)
+        return $('(//*[contains(text(), "' + taskTitle + '")])[1]')
     }
 
     openDashboard() {
