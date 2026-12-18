@@ -10,10 +10,6 @@ class CaseInfoPage extends Page {
         return $('input[placeholder="Select a date..."]')
     }
 
-    get goToTodayButton() {
-        return $('button=Go to today')
-    }
-
     get selectClientDropdown() {
         return $('aria/Select Client')
     }
@@ -71,8 +67,6 @@ class CaseInfoPage extends Page {
 
     async pickTodayAsRetainedDate() {
         await this.retainedDateInput.click()
-        await this.goToTodayButton.waitForDisplayed()
-        await this.goToTodayButton.click()
         const dayButton = this.todayButton()
         await dayButton.waitForDisplayed()
         await dayButton.click()
