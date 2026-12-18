@@ -2,9 +2,15 @@
   "name": "aicasework",
   "version": "1.0.0",
   "private": true,
+  "description": "WebdriverIO automated tests for the Cases area of theCaseWork (app.thecasework.com)",
   "type": "module",
   "scripts": {
-    "wdio": "wdio run ./wdio.conf.js"
+    "wdio": "wdio run ./wdio.conf.js",
+    "test": "wdio run ./wdio.conf.js",
+    "test:search": "wdio run ./wdio.conf.js --spec ./test/specs/caseSearch.e2e.js",
+    "test:cases": "wdio run ./wdio.conf.js --spec ./test/specs/createEditCase.e2e.js",
+    "test:tasks": "wdio run ./wdio.conf.js --spec ./test/specs/caseTasks.e2e.js",
+    "test:notes": "wdio run ./wdio.conf.js --spec ./test/specs/caseNotes.e2e.js"
   },
   "devDependencies": {
     "@wdio/cli": "^10.1.0",
