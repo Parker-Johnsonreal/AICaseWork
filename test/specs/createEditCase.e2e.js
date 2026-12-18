@@ -17,7 +17,7 @@ describe('Create and Edit a Case', () => {
         }
     })
 
-    it('CE-01 Empty form cannot be submitted', async () => {
+    it('MTQA-6706 Empty form cannot be submitted', async () => {
         await CasesPage.open()
         await CasesPage.waitForCases()
         await CasesPage.createCaseButton.click()
@@ -27,7 +27,7 @@ describe('Create and Edit a Case', () => {
         await expect(CaseInfoPage.createButton).toBeDisabled()
     })
 
-    it('CE-02 Create a case', async () => {
+    it('MTQA-6707 Create a case', async () => {
         const caseName = CaseInfoPage.makeUniqueName('Create')
 
         const caseUrl = await CaseInfoPage.createCase(caseName)
@@ -39,7 +39,7 @@ describe('Create and Edit a Case', () => {
         await expect(CasesPage.caseButton(caseName)).toBeDisplayed()
     })
 
-    it('CE-03 Edit a case', async () => {
+    it('MTQA-6708 Edit a case', async () => {
         const caseName = CaseInfoPage.makeUniqueName('Edit')
         const newName = caseName + ' renamed'
 
@@ -50,5 +50,38 @@ describe('Create and Edit a Case', () => {
         await browser.refresh()
         await CaseInfoPage.caseNameInput.waitForDisplayed()
         await expect(CaseInfoPage.caseNameInput).toHaveValue(newName)
+    })
+
+    it('MTQA-6781 Cancel does not create a case', async () => {
+        const caseName = CaseInfoPage.makeUniqueName('Cancel')
+
+        await CasesPage.open()
+        await CasesPage.waitForCases()
+        await CasesPage.createCaseButton.click()
+        await CaseInfoPage.waitForNewCaseForm()
+        await CaseInfoPage.caseNameInput.setValue(caseName)
+        await expect(CaseInfoPage.caseNameInput).toHaveValue(caseName)
+
+        await CaseInfoPage.cancelNewCase()
+        await CasesPage.waitForCases()
+        await CasesPage.search(caseName)
+        await CasesPage.waitForCaseCount(0)
+    })
+
+    it('MTQA-6782 Retained By is required', async () => {
+        const caseName = CaseInfoPage.makeUniqueName('No client')
+
+        await CasesPage.open()
+        await CasesPage.waitForCases()
+        await CasesPage.createCaseButton.click()
+        await CaseInfoPage.waitForNewCaseForm()
+        await CaseInfoPage.caseNameInput.setValue(caseName)
+        await expect(CaseInfoPage.caseNameInput).toHaveValue(caseName)
+
+        await CaseInfoPage.pickTodayAsRetainedDate()
+        await expect(CaseInfoPage.retainedDateInput).not.toHaveValue('')
+
+        await expect(CaseInfoPage.createButton).toBeDisabled()
+        await CaseInfoPage.cancelNewCase()
     })
 })

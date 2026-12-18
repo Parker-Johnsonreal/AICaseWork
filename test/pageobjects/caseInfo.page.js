@@ -26,6 +26,10 @@ class CaseInfoPage extends Page {
         return $('button=Create')
     }
 
+    get cancelButton() {
+        return $('button=Cancel')
+    }
+
     get updateButton() {
         return $('button=Update')
     }
@@ -99,6 +103,15 @@ class CaseInfoPage extends Page {
         await this.updateButton.waitForDisplayed()
         const caseUrl = await browser.getUrl()
         return caseUrl
+    }
+
+    async cancelNewCase() {
+        await this.cancelButton.click()
+        await browser.waitUntil(async () => {
+            const url = await browser.getUrl()
+            const stillOnNewForm = url.includes('/case/new')
+            return stillOnNewForm === false
+        }, { timeoutMsg: 'The page did not leave the New Case form after clicking Cancel' })
     }
 
     async openCase(caseUrl) {
