@@ -14,6 +14,10 @@ class NotesPage extends Page {
         return $('button=Add Note')
     }
 
+    get noteCreatedMessage() {
+        return $('(//*[contains(text(), "Case Note Created")])[1]')
+    }
+
     noteOnPage(noteText) {
         return $('(//*[contains(text(), "' + noteText + '")])[1]')
     }
@@ -33,6 +37,7 @@ class NotesPage extends Page {
         await this.noteInput.setValue(noteText)
         await this.addNoteButton.waitForEnabled()
         await this.addNoteButton.click()
+        await this.noteCreatedMessage.waitForDisplayed()
         const newNote = this.noteOnPage(noteText)
         await newNote.waitForDisplayed()
     }
