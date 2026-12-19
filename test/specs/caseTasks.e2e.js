@@ -29,7 +29,7 @@ describe('Case Tasks', () => {
         await TasksPage.taskTitleInput.setValue(taskTitle)
         await expect(TasksPage.saveButton).toBeDisabled()
 
-        await TasksPage.closeAddTaskForm()
+        await TasksPage.cancelAddTaskForm()
     })
 
     it('MTQA-6710 Add a task', async () => {
@@ -54,8 +54,8 @@ describe('Case Tasks', () => {
         await expect(TasksPage.taskOnPage(taskTitle)).toBeDisplayed()
     })
 
-    it('MTQA-6783 Close does not save a task', async () => {
-        const taskTitle = TasksPage.makeUniqueName('Closed without saving')
+    it('MTQA-6783 Cancel does not save a task', async () => {
+        const taskTitle = TasksPage.makeUniqueName('Cancelled without saving')
         const description = 'This task should not be saved'
 
         await TasksPage.openAddTaskForm()
@@ -64,7 +64,7 @@ describe('Case Tasks', () => {
         await expect(TasksPage.taskTitleInput).toHaveValue(taskTitle)
         await expect(TasksPage.descriptionInput).toHaveValue(description)
 
-        await TasksPage.closeAddTaskForm()
+        await TasksPage.cancelAddTaskForm()
         await expect(TasksPage.addTaskButton).toBeDisplayed()
         await expect(TasksPage.taskOnPage(taskTitle)).not.toBeDisplayed()
     })
@@ -77,6 +77,6 @@ describe('Case Tasks', () => {
         await TasksPage.descriptionInput.setValue(tooLongText)
         await expect(TasksPage.descriptionInput).toHaveValue(allowedText)
 
-        await TasksPage.closeAddTaskForm()
+        await TasksPage.cancelAddTaskForm()
     })
 })

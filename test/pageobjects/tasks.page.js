@@ -22,8 +22,12 @@ class TasksPage extends Page {
         return $('//*[@role="dialog"]//button[normalize-space()="Save"]')
     }
 
-    get closeButton() {
+    get cancelButton() {
         return $('[data-testid="task-dialog-cancel-button"]')
+    }
+
+    get discardYesButton() {
+        return $('(//*[@role="dialog"][.//*[normalize-space(text())="Discard changes?"]]//button[normalize-space()="Yes"])[1]')
     }
 
     get taskFilter() {
@@ -58,8 +62,10 @@ class TasksPage extends Page {
         await task.waitForDisplayed()
     }
 
-    async closeAddTaskForm() {
-        await this.closeButton.click()
+    async cancelAddTaskForm() {
+        await this.cancelButton.click()
+        await this.discardYesButton.waitForDisplayed()
+        await this.discardYesButton.click()
         await this.taskTitleInput.waitForDisplayed({ reverse: true })
     }
 
