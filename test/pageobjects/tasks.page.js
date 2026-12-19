@@ -22,8 +22,8 @@ class TasksPage extends Page {
         return $('//*[@role="dialog"]//button[normalize-space()="Save"]')
     }
 
-    get closeButton() {
-        return $('(//*[@role="dialog"]//button[normalize-space()="Save"]/following::button)[1]')
+    get allButtons() {
+        return $$('button')
     }
 
     get taskFilter() {
@@ -53,8 +53,29 @@ class TasksPage extends Page {
         await this.taskTitleInput.waitForDisplayed()
     }
 
+    async clickVisibleButton(buttonText) {
+        const buttons = await this.allButtons
+        for (const button of buttons) {
+            const isShown = await button.isDisplayed()
+            if (isShown) {
+                const text = await button.getText()
+                const cleanText = text.trim()
+                if (cleanText === buttonText) {
+                    await button.click()
+                    return
+                }
+            }
+        }
+        throw new Error('No visible button with the text ' + buttonText)
+    }
+
+    async waitForTaskOnPage(taskTitle) {
+        const task = this.taskOnPage(taskTitle)
+        await task.waitForDisplayed()
+    }
+
     async closeAddTaskForm() {
-        await this.closeButton.click()
+        await this.clickVisibleButton('Close')
         await this.taskTitleInput.waitForDisplayed({ reverse: true })
     }
 

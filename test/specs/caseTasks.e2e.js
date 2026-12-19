@@ -50,6 +50,7 @@ describe('Case Tasks', () => {
         await expect(TasksPage.taskOnPage(taskTitle)).toBeDisplayed()
 
         await TasksPage.showAllMyTasksOnDashboard()
+        await TasksPage.waitForTaskOnPage(taskTitle)
         await expect(TasksPage.taskOnPage(taskTitle)).toBeDisplayed()
     })
 
