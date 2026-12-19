@@ -27,7 +27,7 @@ class TasksPage extends Page {
     }
 
     get closeButton() {
-        return $('(//*[@role="dialog"]//button[contains(., "Close")])[1]')
+        return $('aria/Close')
     }
 
     get taskFilter() {
