@@ -10,10 +10,6 @@ class TasksPage extends Page {
         return $('button=Add Task')
     }
 
-    get taskDialog() {
-        return $('[role="dialog"]')
-    }
-
     get taskTitleInput() {
         return $('input[placeholder="Enter Task Title"]')
     }
@@ -59,7 +55,7 @@ class TasksPage extends Page {
 
     async closeAddTaskForm() {
         await this.closeButton.click()
-        await this.taskDialog.waitForDisplayed({ reverse: true })
+        await this.taskTitleInput.waitForDisplayed({ reverse: true })
     }
 
     async addTask(taskTitle, description) {
@@ -68,7 +64,7 @@ class TasksPage extends Page {
         await this.descriptionInput.setValue(description)
         await this.saveButton.waitForEnabled()
         await this.saveButton.click()
-        await this.taskDialog.waitForDisplayed({ reverse: true })
+        await this.taskTitleInput.waitForDisplayed({ reverse: true })
     }
 
     async showAllMyTasksOnDashboard() {
