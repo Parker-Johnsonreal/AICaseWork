@@ -27,7 +27,7 @@ class TasksPage extends Page {
     }
 
     get closeButton() {
-        return $('aria/Close')
+        return $('(//*[@role="dialog"]//button[normalize-space()="Save"]/following::button)[1]')
     }
 
     get taskFilter() {
