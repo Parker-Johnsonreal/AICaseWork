@@ -5,19 +5,19 @@ import NotesPage from '../pageobjects/notes.js'
 
 describe('Case Notes', () => {
 
+    const caseAName = CaseInfoPage.makeUniqueName('Notes A')
+    const caseBName = CaseInfoPage.makeUniqueName('Notes B')
     let caseAUrl = ''
     let caseBUrl = ''
 
     before(async () => {
         await LoginPage.login()
-        const caseAName = CaseInfoPage.makeUniqueName('Notes A')
         caseAUrl = await CaseInfoPage.createCase(caseAName)
-        const caseBName = CaseInfoPage.makeUniqueName('Notes B')
         caseBUrl = await CaseInfoPage.createCase(caseBName)
     })
 
     beforeEach(async () => {
-        await CaseInfoPage.openCase(caseAUrl)
+        await CaseInfoPage.openCaseFromList(caseAName)
         await NotesPage.openNotesTab()
     })
 
@@ -51,7 +51,7 @@ describe('Case Notes', () => {
 
         await NotesPage.addNote(noteText)
 
-        await CaseInfoPage.openCase(caseBUrl)
+        await CaseInfoPage.openCaseFromList(caseBName)
         await NotesPage.openNotesTab()
         await expect(NotesPage.addNoteButton).toBeDisplayed()
         const shownOnCaseB = await NotesPage.isNoteShown(noteText)

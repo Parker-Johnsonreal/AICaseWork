@@ -95,12 +95,17 @@ class CaseInfoPage extends Page {
             return stillOnNewForm === false
         }, { timeoutMsg: 'The page did not leave the New Case form after clicking Create' })
 
+        const caseUrl = await this.openCaseFromList(caseName)
+        return caseUrl
+    }
+
+    async openCaseFromList(caseName) {
         await CasesPage.open()
         await CasesPage.waitForCases()
         await CasesPage.search(caseName)
-        const newCaseButton = CasesPage.caseButton(caseName)
-        await newCaseButton.waitForDisplayed()
-        await newCaseButton.click()
+        const caseButton = CasesPage.caseButton(caseName)
+        await caseButton.waitForDisplayed()
+        await caseButton.click()
         await this.updateButton.waitForDisplayed()
         const caseUrl = await browser.getUrl()
         return caseUrl
