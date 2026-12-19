@@ -22,8 +22,12 @@ describe('Case Notes', () => {
     })
 
     after(async () => {
-        await CaseInfoPage.deleteCase(caseAUrl)
-        await CaseInfoPage.deleteCase(caseBUrl)
+        if (caseAUrl !== '') {
+            await CaseInfoPage.deleteCase(caseAUrl)
+        }
+        if (caseBUrl !== '') {
+            await CaseInfoPage.deleteCase(caseBUrl)
+        }
     })
 
     it('MTQA-6712 Empty note cannot be added', async () => {

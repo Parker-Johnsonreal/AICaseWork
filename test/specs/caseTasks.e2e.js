@@ -19,7 +19,9 @@ describe('Case Tasks', () => {
     })
 
     after(async () => {
-        await CaseInfoPage.deleteCase(caseUrl)
+        if (caseUrl !== '') {
+            await CaseInfoPage.deleteCase(caseUrl)
+        }
     })
 
     it('MTQA-6709 Description is required', async () => {
