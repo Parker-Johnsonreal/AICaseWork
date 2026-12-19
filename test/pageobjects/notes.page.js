@@ -19,7 +19,8 @@ class NotesPage extends Page {
     }
 
     noteOnPage(noteText) {
-        return $('(//*[contains(text(), "' + noteText + '")])[1]')
+        const hasText = 'contains(., "' + noteText + '")'
+        return $('(//*[' + hasText + '][not(*[' + hasText + '])])[1]')
     }
 
     async waitForNoteOnPage(noteText) {
