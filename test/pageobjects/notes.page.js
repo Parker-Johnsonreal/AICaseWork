@@ -18,6 +18,11 @@ class NotesPage extends Page {
         return $('(//*[contains(text(), "' + noteText + '")])[1]')
     }
 
+    async waitForNoteOnPage(noteText) {
+        const note = this.noteOnPage(noteText)
+        await note.waitForDisplayed()
+    }
+
     async openNotesTab() {
         await this.notesTab.waitForDisplayed()
         await this.notesTab.click()

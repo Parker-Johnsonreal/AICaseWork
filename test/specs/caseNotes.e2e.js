@@ -40,6 +40,7 @@ describe('Case Notes', () => {
         await browser.refresh()
         await CaseInfoPage.updateButton.waitForDisplayed()
         await NotesPage.openNotesTab()
+        await NotesPage.waitForNoteOnPage(noteText)
         await expect(NotesPage.noteOnPage(noteText)).toBeDisplayed()
     })
 
