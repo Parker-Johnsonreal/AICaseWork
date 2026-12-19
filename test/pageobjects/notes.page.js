@@ -18,14 +18,27 @@ class NotesPage extends Page {
         return $('(//*[contains(text(), "Case Note Created")])[1]')
     }
 
-    noteOnPage(noteText) {
+    notesWithText(noteText) {
         const hasText = 'contains(., "' + noteText + '")'
-        return $('(//*[' + hasText + '][not(*[' + hasText + '])])[1]')
+        return $$('//*[' + hasText + '][not(*[' + hasText + '])]')
+    }
+
+    async isNoteShown(noteText) {
+        const notes = await this.notesWithText(noteText)
+        for (const note of notes) {
+            const shown = await note.isDisplayed()
+            if (shown) {
+                return true
+            }
+        }
+        return false
     }
 
     async waitForNoteOnPage(noteText) {
-        const note = this.noteOnPage(noteText)
-        await note.waitForDisplayed()
+        await browser.waitUntil(async () => {
+            const shown = await this.isNoteShown(noteText)
+            return shown
+        }, { timeoutMsg: 'The note "' + noteText + '" was not shown on the page' })
     }
 
     async openNotesTab() {
@@ -39,8 +52,7 @@ class NotesPage extends Page {
         await this.addNoteButton.waitForEnabled()
         await this.addNoteButton.click()
         await this.noteCreatedMessage.waitForDisplayed()
-        const newNote = this.noteOnPage(noteText)
-        await newNote.waitForDisplayed()
+        await this.waitForNoteOnPage(noteText)
     }
 }
 

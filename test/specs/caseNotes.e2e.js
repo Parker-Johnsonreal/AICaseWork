@@ -35,13 +35,15 @@ describe('Case Notes', () => {
         const noteText = NotesPage.makeUniqueName('Note')
 
         await NotesPage.addNote(noteText)
-        await expect(NotesPage.noteOnPage(noteText)).toBeDisplayed()
+        const shownBeforeRefresh = await NotesPage.isNoteShown(noteText)
+        expect(shownBeforeRefresh).toBe(true)
 
         await browser.refresh()
         await CaseInfoPage.updateButton.waitForDisplayed()
         await NotesPage.openNotesTab()
         await NotesPage.waitForNoteOnPage(noteText)
-        await expect(NotesPage.noteOnPage(noteText)).toBeDisplayed()
+        const shownAfterRefresh = await NotesPage.isNoteShown(noteText)
+        expect(shownAfterRefresh).toBe(true)
     })
 
     it('MTQA-6714 Notes stay on their case', async () => {
@@ -52,7 +54,8 @@ describe('Case Notes', () => {
         await CaseInfoPage.openCase(caseBUrl)
         await NotesPage.openNotesTab()
         await expect(NotesPage.addNoteButton).toBeDisplayed()
-        await expect(NotesPage.noteOnPage(noteText)).not.toBeDisplayed()
+        const shownOnCaseB = await NotesPage.isNoteShown(noteText)
+        expect(shownOnCaseB).toBe(false)
     })
 
     it('MTQA-6785 Note is limited to 2,000 characters', async () => {
@@ -73,7 +76,8 @@ describe('Case Notes', () => {
         await expect(NotesPage.addNoteButton).toBeEnabled()
 
         await NotesPage.addNote(noteText)
-        await expect(NotesPage.noteOnPage(noteText)).toBeDisplayed()
+        const shown = await NotesPage.isNoteShown(noteText)
+        expect(shown).toBe(true)
         await expect(NotesPage.noteInput).toHaveValue('')
         await expect(NotesPage.addNoteButton).toBeDisabled()
     })

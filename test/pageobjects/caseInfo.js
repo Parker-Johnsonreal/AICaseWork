@@ -1,5 +1,5 @@
 import Page from './page.js'
-import CasesPage from './cases.page.js'
+import CasesPage from './cases.js'
 
 class CaseInfoPage extends Page {
 
