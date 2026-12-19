@@ -44,7 +44,7 @@ class CaseInfoPage extends Page {
     }
 
     get caseInfoTab() {
-        return $('//button[@role="tab"][normalize-space()="Case Info"]')
+        return $('(//button[@role="tab"][.//*[normalize-space(text())="Case Info"]])[1]')
     }
 
     todayButton() {
@@ -121,6 +121,7 @@ class CaseInfoPage extends Page {
     }
 
     async renameCase(newName) {
+        await this.caseInfoTab.waitForDisplayed()
         await this.caseInfoTab.click()
         await this.caseNameInput.waitForDisplayed()
         await this.caseNameInput.clearValue()

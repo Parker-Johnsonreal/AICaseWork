@@ -3,7 +3,7 @@ import Page from './page.js'
 class NotesPage extends Page {
 
     get notesTab() {
-        return $('//button[@role="tab"][normalize-space()="Notes"]')
+        return $('(//button[@role="tab"][.//*[normalize-space(text())="Notes"]])[1]')
     }
 
     get noteInput() {
@@ -19,6 +19,7 @@ class NotesPage extends Page {
     }
 
     async openNotesTab() {
+        await this.notesTab.waitForDisplayed()
         await this.notesTab.click()
         await this.noteInput.waitForDisplayed()
     }

@@ -3,7 +3,7 @@ import Page from './page.js'
 class TasksPage extends Page {
 
     get tasksTab() {
-        return $('(//button[@role="tab"][normalize-space()="Tasks"])[1]')
+        return $('(//button[@role="tab"][.//*[normalize-space(text())="Tasks"]])[1]')
     }
 
     get addTaskButton() {
@@ -35,7 +35,7 @@ class TasksPage extends Page {
     }
 
     get allMyTasksTab() {
-        return $('//button[@role="tab"][normalize-space()="All My Tasks"]')
+        return $('(//button[@role="tab"][.//*[normalize-space(text())="All My Tasks"]])[1]')
     }
 
     taskOnPage(taskTitle) {
@@ -47,6 +47,7 @@ class TasksPage extends Page {
     }
 
     async openTasksTab() {
+        await this.tasksTab.waitForDisplayed()
         await this.tasksTab.click()
         await this.addTaskButton.waitForDisplayed()
     }
