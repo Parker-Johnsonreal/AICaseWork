@@ -1,7 +1,7 @@
 import { expect } from '@wdio/globals'
-import LoginPage from '../pageobjects/login.page.js'
-import CaseInfoPage from '../pageobjects/caseInfo.page.js'
-import NotesPage from '../pageobjects/notes.page.js'
+import LoginPage from '../pageobjects/login.js'
+import CaseInfoPage from '../pageobjects/caseInfo.js'
+import NotesPage from '../pageobjects/notes.js'
 
 describe('Case Notes', () => {
 

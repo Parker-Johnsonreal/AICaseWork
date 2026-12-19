@@ -1,6 +1,6 @@
 import { expect } from '@wdio/globals'
-import LoginPage from '../pageobjects/login.page.js'
-import CasesPage from '../pageobjects/cases.page.js'
+import LoginPage from '../pageobjects/login.js'
+import CasesPage from '../pageobjects/cases.js'
 
 describe('Case Search and Filters', () => {
 

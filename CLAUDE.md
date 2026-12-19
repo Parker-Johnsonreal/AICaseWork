@@ -10,14 +10,14 @@ The test plan is the "theCaseWork – Cases Test Plan" doc. It covers 4 componen
 
 | Component | Spec file | Page object | Jira test cases |
 |---|---|---|---|
-| Case Search and Filters | `test/specs/caseSearch.e2e.js` | `cases.page.js` | MTQA-6703, 6704, 6705, 6779, 6780 |
-| Create and Edit a Case | `test/specs/createEditCase.e2e.js` | `caseInfo.page.js` | MTQA-6706, 6707, 6708, 6781, 6782 |
-| Case Tasks | `test/specs/caseTasks.e2e.js` | `tasks.page.js` | MTQA-6709, 6710, 6711, 6783, 6784 |
-| Case Notes | `test/specs/caseNotes.e2e.js` | `notes.page.js` | MTQA-6712, 6713, 6714, 6785, 6786 |
+| Case Search and Filters | `test/specs/caseSearch.e2e.js` | `cases.js` | MTQA-6703, 6704, 6705, 6779, 6780 |
+| Create and Edit a Case | `test/specs/createEditCase.e2e.js` | `caseInfo.js` | MTQA-6706, 6707, 6708, 6781, 6782 |
+| Case Tasks | `test/specs/caseTasks.e2e.js` | `tasks.js` | MTQA-6709, 6710, 6711, 6783, 6784 |
+| Case Notes | `test/specs/caseNotes.e2e.js` | `notes.js` | MTQA-6712, 6713, 6714, 6785, 6786 |
 
 When a test case is added, add it to Jira, the test plan and the spec file, all with the same title.
 
-`login.page.js` logs in, and `page.js` is the base class every page object extends.
+`login.js` logs in, and `page.js` is the base class every page object extends.
 
 ## Assignment rules (must always be followed)
 
@@ -26,6 +26,7 @@ When a test case is added, add it to Jira, the test plan and the spec file, all 
 - No `browser.pause()`. Wait for elements or conditions instead (`waitForDisplayed`, `waitForEnabled`, `browser.waitUntil`).
 - No dead code, commented-out code or unused imports.
 - No hard-coded credentials or sensitive info. The username and password come from `.env` (`CASEWORK_USERNAME`, `CASEWORK_PASSWORD`), which is in `.gitignore`. `.env.example` shows the keys.
+- Page object file names do not use the word "page" (the instructor's rule): `cases.js`, not `cases.page.js`. The base class file `page.js` is the one exception.
 - No WebdriverIO sample names (no `example.e2e.js`, no "My Login application").
 - Keep a `.gitignore` and commit after each component (at least 4 commits).
 
