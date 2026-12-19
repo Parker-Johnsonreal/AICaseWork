@@ -38,8 +38,20 @@ class TasksPage extends Page {
         return $('(//button[@role="tab"][.//*[normalize-space(text())="All My Tasks"]])[1]')
     }
 
-    taskOnPage(taskTitle) {
-        return $('(//*[contains(text(), "' + taskTitle + '")])[1]')
+    tasksWithText(taskTitle) {
+        const hasText = 'contains(., "' + taskTitle + '")'
+        return $$('//*[' + hasText + '][not(*[' + hasText + '])]')
+    }
+
+    async isTaskShown(taskTitle) {
+        const tasks = await this.tasksWithText(taskTitle)
+        for (const task of tasks) {
+            const shown = await task.isDisplayed()
+            if (shown) {
+                return true
+            }
+        }
+        return false
     }
 
     openDashboard() {
@@ -58,8 +70,10 @@ class TasksPage extends Page {
     }
 
     async waitForTaskOnPage(taskTitle) {
-        const task = this.taskOnPage(taskTitle)
-        await task.waitForDisplayed()
+        await browser.waitUntil(async () => {
+            const shown = await this.isTaskShown(taskTitle)
+            return shown
+        }, { timeout: 30000, timeoutMsg: 'The task "' + taskTitle + '" was not shown on the page' })
     }
 
     async cancelAddTaskForm() {

@@ -41,7 +41,9 @@ describe('Case Tasks', () => {
         await TasksPage.addTask(taskTitle, description)
 
         await expect(TasksPage.taskFilter).toHaveText(expect.stringContaining('Open Tasks'))
-        await expect(TasksPage.taskOnPage(taskTitle)).toBeDisplayed()
+        await TasksPage.waitForTaskOnPage(taskTitle)
+        const shownInCase = await TasksPage.isTaskShown(taskTitle)
+        expect(shownInCase).toBe(true)
     })
 
     it('MTQA-6711 Task shows on the Dashboard', async () => {
@@ -49,11 +51,14 @@ describe('Case Tasks', () => {
         const description = 'Task for the Dashboard check'
 
         await TasksPage.addTask(taskTitle, description)
-        await expect(TasksPage.taskOnPage(taskTitle)).toBeDisplayed()
+        await TasksPage.waitForTaskOnPage(taskTitle)
+        const shownInCase = await TasksPage.isTaskShown(taskTitle)
+        expect(shownInCase).toBe(true)
 
         await TasksPage.showAllMyTasksOnDashboard()
         await TasksPage.waitForTaskOnPage(taskTitle)
-        await expect(TasksPage.taskOnPage(taskTitle)).toBeDisplayed()
+        const shownOnDashboard = await TasksPage.isTaskShown(taskTitle)
+        expect(shownOnDashboard).toBe(true)
     })
 
     it('MTQA-6783 Cancel does not save a task', async () => {
@@ -68,7 +73,8 @@ describe('Case Tasks', () => {
 
         await TasksPage.cancelAddTaskForm()
         await expect(TasksPage.addTaskButton).toBeDisplayed()
-        await expect(TasksPage.taskOnPage(taskTitle)).not.toBeDisplayed()
+        const shownAfterCancel = await TasksPage.isTaskShown(taskTitle)
+        expect(shownAfterCancel).toBe(false)
     })
 
     it('MTQA-6784 Task description is limited to 500 characters', async () => {
