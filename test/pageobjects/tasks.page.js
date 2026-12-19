@@ -27,7 +27,7 @@ class TasksPage extends Page {
     }
 
     get closeButton() {
-        return $('//*[@role="dialog"]//button[normalize-space()="Close"]')
+        return $('(//*[@role="dialog"]//button[contains(., "Close")])[1]')
     }
 
     get taskFilter() {
